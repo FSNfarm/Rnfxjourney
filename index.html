@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101216">
+  <title>Aurum Backtest | XAU/USD</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+  <!-- Identitas situs -->
+<header>
+<div><strong class="logo">◆ AURUM BACKTEST</strong><small>XAU/USD · BACKTEST MANUAL</small>
+</div>
+</header>
+<main>
+<div class="row">
+<div><small class="gold">GOLD SPOT / US DOLLAR</small><h1>Backtest strategi emas</h1>
+</div><button class="primary" id="add">+ Catat simulasi</button>
+</div>
+<div class="row">
+<div class="period" aria-label="Periode"><button data-period="day" aria-pressed="true">Harian</button><button data-period="month" aria-pressed="false">Bulanan</button><button data-period="year" aria-pressed="false">Tahunan</button>
+</div>
+<label for="date">Tanggal acuan · WIT<input type="date" id="date">
+</label>
+</div>
+<!-- Ringkasan periode -->
+<div class="stats">
+<article><small>P&L bersih</small>
+<div class="metric" id="pnl">
+</div>
+</article>
+<article><small>Trade ditutup</small>
+<div class="metric" id="count">
+</div>
+</article>
+<article><small>Win rate</small>
+<div class="metric" id="win">
+</div>
+</article>
+<article><small>Biaya tercatat</small>
+<div class="metric" id="fees">
+</div>
+</article>
+</div>
+<!-- Chart dan metrik risiko -->
+<div class="layout">
+<section>
+<div class="row"><h2>Chart XAU/USD</h2><small>OANDA via TradingView</small>
+</div>
+<div class="tradingview-widget-container chart">
+<div class="tradingview-widget-container__widget">
+</div>
+<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/XAUUSD/?exchange=OANDA" target="_blank" rel="noopener">Buka XAU/USD di TradingView</a>
+</div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"60","timezone":"Asia/Jayapura","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}</script>
+</div>
+</section>
+<section><h2>Risiko & evaluasi</h2>
+<p>Gunakan chart historis, lalu catat hasil simulasi berdasarkan aturan metode Anda.</p>
+<label>Filter metode<select id="method"><option value="">Semua metode</option></select></label>
+<p id="risk"></p><p id="rr"></p><p id="expectancy"></p><p id="drawdown"></p><p id="breakdown"></p>
+<small>Ringkasan mengikuti periode dan metode yang dipilih. Drawdown dihitung dari urutan trade ditutup pada periode tersebut.</small>
+</section>
+</div>
+<section>
+<div class="row"><h2>Riwayat trade</h2><button id="export">Unduh CSV periode</button>
+</div>
+<p id="periodLabel">
+</p>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>Tanggal tutup</th><th>Metode</th><th>Posisi</th><th>Entry</th><th>Exit</th><th>Ukuran (oz)</th><th>P&L bersih</th><th>Risiko awal</th><th>Hasil (R)</th><th>Catatan</th><th>Aksi</th>
+</tr>
+</thead>
+<tbody id="trades">
+</tbody>
+</table>
+</div>
+<p id="status" role="status">
+</p><small>Simulasi disimpan di browser ini. Unduh CSV untuk menyimpan salinan simulasi.</small>
+</section>
+</main>
+<!-- Form pencatatan trade -->
+<dialog id="tradeDialog">
+<form id="tradeForm">
+<div class="row"><h2 id="formTitle">Catat simulasi</h2><button type="button" id="close">Tutup</button>
+</div>
+<div class="fields">
+<label class="wide">Nama metode<input name="method" maxlength="100" placeholder="Contoh: Breakout sesi London" required></label>
+<label>Modal sebelum trade (USD)<input name="balance" required type="number" min=".01" step="any"></label>
+<label>Batas risiko yang direncanakan (%)<input name="limit" required type="number" min=".01" max="100" step="any" value="1"></label>
+<label>Stop loss awal (USD)<input name="stop" required type="number" min=".000001" step="any"></label>
+<label>Target harga (opsional)<input name="target" type="number" min=".000001" step="any"></label>
+<label>Tanggal tutup (WIT)<input name="date" required type="date">
+</label>
+<label>Posisi<select name="side"><option>BUY</option><option>SELL</option></select>
+</label>
+<label>Harga entry (USD)<input required name="entry" type="number" min=".000001" step="any">
+</label>
+<label>Harga exit (USD)<input required name="exit" type="number" min=".000001" step="any">
+</label>
+<label>Ukuran posisi (troy oz)<input required name="size" type="number" min=".000001" step="any">
+</label>
+<label>Total biaya (USD)<input required name="fee" type="number" min="0" step="any" value="0">
+</label>
+<label class="wide">Setup, alasan masuk, dan evaluasi<textarea name="note" maxlength="1500" rows="4"></textarea>
+</label>
+</div>
+<p>P&L dihitung dari selisih harga × troy oz, disesuaikan arah posisi, lalu dikurangi biaya. Konversi lot mengikuti spesifikasi broker Anda.</p><p id="preview" role="status"></p><button class="primary">Simpan simulasi</button>
+</form>
+</dialog>
+<script src="./script.js">
+</script>
+</body>
+</html>
+
